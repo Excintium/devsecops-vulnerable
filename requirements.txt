@@ -1,0 +1,4 @@
+# Versiones antiguas A PROPOSITO, para que Dependency-Check las analice
+Flask==2.0.1
+Werkzeug==2.0.1
+requests==2.19.1
