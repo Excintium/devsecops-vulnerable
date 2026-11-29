@@ -74,7 +74,7 @@ pipeline {
                 // 2) Dependencias con OWASP Dependency-Check (sin clave NVD: la primera vez es lenta)
                 catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
                     dependencyCheck odcInstallation: 'DP-Check',
-                        additionalArguments: '--scan requirements.txt --enableExperimental --format HTML --format XML --out reports/dependency-check --data /var/jenkins_home/dependency-check-data'
+                        additionalArguments: '--scan requirements.txt --enableExperimental --nvdDatafeed https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-{0}.json.gz --format HTML --format XML --out reports/dependency-check --data /var/jenkins_home/dependency-check-data'
                     dependencyCheckPublisher pattern: 'reports/dependency-check/dependency-check-report.xml'
                 }
             }
